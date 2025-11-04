@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>WebXR SBS — Visor de Pares L/R</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>WebXR SBS (Pairs L/R)</h1>
+
+    <!-- Playlist / navegación -->
+    <div class="row">
+      <button id="prevBtn" title="Anterior">⟵ Anterior</button>
+      <select id="pairSelect" title="Selecciona una pareja"></select>
+      <button id="nextBtn" title="Siguiente">Siguiente ⟶</button>
+      <button id="playBtn" title="Reproducción automática">▶ Auto</button>
+      <button id="swapBtn" title="Intercambiar ojos">Swap</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="canvasWrap">
+      <canvas id="app"></canvas>
+    </div>
+
+    <aside class="panel">
+      <h2>Controles</h2>
+      <div class="ctrl">
+        <label>Tamaño (m)
+          <input id="size" type="range" min="0.2" max="5" step="0.01" value="1.6" />
+        </label>
+      </div>
+      <div class="ctrl">
+        <label>Distancia Z (m)
+          <input id="dist" type="range" min="0.3" max="5" step="0.01" value="1.2" />
+        </label>
+      </div>
+
+      <details>
+        <summary>Alineación fina</summary>
+        <div class="grid2">
+          <div>
+            <h3>Ojo Izq</h3>
+            <label>Offset X (m)
+              <input id="lx" type="range" min="-0.3" max="0.3" step="0.001" value="0" />
+            </label>
+            <label>Offset Y (m)
+              <input id="ly" type="range" min="-0.3" max="0.3" step="0.001" value="0" />
+            </label>
+            <label>Rotación (°)
+              <input id="lr" type="range" min="-10" max="10" step="0.01" value="0" />
+            </label>
+          </div>
+          <div>
+            <h3>Ojo Der</h3>
+            <label>Offset X (m)
+              <input id="rx" type="range" min="-0.3" max="0.3" step="0.001" value="0" />
+            </label>
+            <label>Offset Y (m)
+              <input id="ry" type="range" min="-0.3" max="0.3" step="0.001" value="0" />
+            </label>
+            <label>Rotación (°)
+              <input id="rr" type="range" min="-10" max="10" step="0.01" value="0" />
+            </label>
+          </div>
+        </div>
+      </details>
+
+      <div class="tips">
+        <ul>
+          <li>Requiere HTTPS para activar WebXR en móvil.</li>
+          <li>Pulsa el botón “VR” que aparece para entrar a visor.</li>
+          <li>Usa “Swap” si notas ojos invertidos.</li>
+          <li>Con <b>▶ Auto</b> avanza por todas las parejas.</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <small>
+      © <span id="year"></span> Paola Ortiz. Todos los derechos reservados.
+      <br>Three.js + WebXR — Visor para pares L/R.
+    </small>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
